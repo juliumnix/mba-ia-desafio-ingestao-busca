@@ -1,13 +1,28 @@
 from search import search_prompt
 
-def main():
-    chain = search_prompt()
+EXIT_COMMANDS = {"", "sair", "exit", "quit"}
 
-    if not chain:
-        print("Não foi possível iniciar o chat. Verifique os erros de inicialização.")
-        return
-    
-    pass
+
+def main():
+    print("Faça sua pergunta:")
+
+    while True:
+        try:
+            question = input("\nPERGUNTA: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            break
+
+        if question.lower() in EXIT_COMMANDS:
+            break
+
+        try:
+            answer = search_prompt(question)
+        except Exception as exc:
+            answer = f"Erro ao consultar o PDF: {exc}"
+
+        print(f"RESPOSTA: {answer}")
+
 
 if __name__ == "__main__":
     main()
