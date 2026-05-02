@@ -3,14 +3,14 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from langchain_community.document_loaders import PyPDFLoader
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_openai import OpenAIEmbeddings
 from langchain_postgres import PGVector
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 load_dotenv()
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_EMBEDDING_MODEL = "models/embedding-001"
+DEFAULT_EMBEDDING_MODEL = "text-embedding-3-small"
 DEFAULT_COLLECTION_NAME = "pdf_documents"
 
 
@@ -29,10 +29,10 @@ def resolve_pdf_path(pdf_path):
 
 
 def ingest_pdf():
-    google_api_key = get_required_env("GOOGLE_API_KEY")
+    openai_api_key = get_required_env("OPENAI_API_KEY")
     database_url = get_required_env("DATABASE_URL")
     pdf_path = resolve_pdf_path(get_required_env("PDF_PATH"))
-    embedding_model = os.getenv("GOOGLE_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL).strip()
+    embedding_model = os.getenv("OPENAI_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL).strip()
     collection_name = os.getenv(
         "PG_VECTOR_COLLECTION_NAME", DEFAULT_COLLECTION_NAME
     ).strip()
@@ -40,7 +40,7 @@ def ingest_pdf():
     if not pdf_path.exists():
         raise FileNotFoundError(f"PDF nao encontrado: {pdf_path}")
 
-    os.environ["GOOGLE_API_KEY"] = google_api_key
+    os.environ["OPENAI_API_KEY"] = openai_api_key
 
     loader = PyPDFLoader(str(pdf_path))
     pages = loader.load()
@@ -51,7 +51,7 @@ def ingest_pdf():
     if not chunks:
         raise ValueError("Nenhum chunk foi gerado a partir do PDF.")
 
-    embeddings = GoogleGenerativeAIEmbeddings(model=embedding_model)
+    embeddings = OpenAIEmbeddings(model=embedding_model)
     PGVector.from_documents(
         documents=chunks,
         embedding=embeddings,

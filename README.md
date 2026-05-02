@@ -1,13 +1,13 @@
 # Desafio MBA Engenharia de Software com IA - Full Cycle
 
 Software de ingestão e busca semântica em PDF usando Python, LangChain,
-Gemini, PostgreSQL e pgVector.
+OpenAI, PostgreSQL e pgVector.
 
 ## Requisitos
 
 - Python 3.10 ou superior
 - Docker e Docker Compose
-- Uma API key do Gemini configurada em `GOOGLE_API_KEY`
+- Uma API key da OpenAI configurada em `OPENAI_API_KEY`
 
 ## Configuração
 
@@ -47,13 +47,13 @@ No Windows PowerShell, se preferir:
 Copy-Item .env.example .env
 ```
 
-Preencha `GOOGLE_API_KEY` no `.env`. Os demais valores já estão prontos para o
+Preencha `OPENAI_API_KEY` no `.env`. Os demais valores já estão prontos para o
 `docker-compose.yml` deste projeto:
 
 ```env
-GOOGLE_API_KEY=sua-chave-aqui
-GOOGLE_EMBEDDING_MODEL=models/embedding-001
-GOOGLE_LLM_MODEL=gemini-2.5-flash-lite
+OPENAI_API_KEY=sua-chave-aqui
+OPENAI_EMBEDDING_MODEL=text-embedding-3-small
+OPENAI_LLM_MODEL=gpt-5-nano
 DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/rag
 PG_VECTOR_COLLECTION_NAME=pdf_documents
 PDF_PATH=document.pdf
